@@ -6,8 +6,11 @@ import { join } from "node:path";
 
 const ENTRY = "Mondaze";
 
-if (ENTRY.length < 1 || ENTRY.length > 20) {
-  throw new Error(`ENTRY must be 1-20 characters, got ${ENTRY.length}`);
+// Gate: entry.txt must be 1-MAX_CHARS characters, exactly one word.
+const MAX_CHARS = 20;
+
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`ENTRY must be 1-${MAX_CHARS} characters, got ${ENTRY.length}`);
 }
 if (!/^\S+$/.test(ENTRY)) {
   throw new Error("ENTRY must be exactly one word (no whitespace)");
